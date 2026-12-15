@@ -1,6 +1,20 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    return [
+      {
+        source: "/conserto-de-drones/:path*",
+        destination: "/#servicos",
+        permanent: true,
+      },
+      {
+        source: "/conserto-de-drone/:path*",
+        destination: "/#servicos",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [{
       source: "/(.*)",

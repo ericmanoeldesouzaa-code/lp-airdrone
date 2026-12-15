@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { Settings2 } from "lucide-react";
 import { trackEvent, updateConsent } from "@/lib/analytics";
 
@@ -17,6 +17,14 @@ export function ConsentBanner() {
   const [choiceOverride, setChoiceOverride] = useState<Choice | null | undefined>(undefined);
   const [settings, setSettings] = useState(false);
   const choice = choiceOverride === undefined ? savedChoice : choiceOverride;
+
+  useEffect(() => {
+    if (!storedChoice) return;
+
+    const persistedChoice = JSON.parse(storedChoice) as Choice;
+    updateConsent(persistedChoice.marketing, persistedChoice.analytics);
+  }, [storedChoice]);
+
   const save = (next: Choice) => { localStorage.setItem(storageKey, JSON.stringify(next)); updateConsent(next.marketing, next.analytics); trackEvent("consent_update", next); setChoiceOverride(next); setSettings(false); };
   if (choice) return <button className="cookie-reopen" type="button" aria-label="Gerenciar cookies" title="Gerenciar cookies" onClick={() => { setChoiceOverride(null); setSettings(true); }}><Settings2 size={16} /><span>Gerenciar cookies</span></button>;
   return <section className="consent" aria-label="Preferências de cookies">

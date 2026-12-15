@@ -25,11 +25,12 @@ export function trackLead(parameters: Record<string, string | number | boolean |
 }
 
 export function updateConsent(marketing: boolean, analytics: boolean) {
-  window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push(["consent", "update", {
+  const consent = {
     analytics_storage: analytics ? "granted" : "denied",
     ad_storage: marketing ? "granted" : "denied",
     ad_user_data: marketing ? "granted" : "denied",
     ad_personalization: marketing ? "granted" : "denied",
-  }]);
+  };
+
+  window.gtag?.("consent", "update", consent);
 }

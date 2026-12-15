@@ -54,7 +54,8 @@ export default function RootLayout({
   return (
     <html lang="pt-BR">
       <head>
-        {/* Google Tag Manager: first in <head>. Consent defaults to denied (LGPD) before GTM runs; ConsentBanner updates it. */}
+        {/* Google Tag Manager. React moves the async script up among the first <head> tags; the inline setup stays after the metadata.
+            GTM waits for gtag('js'), so the consent default (denied, LGPD) is always seen first; ConsentBanner updates it. */}
         <script async src={`https://www.googletagmanager.com/gtm.js?id=${gtmId}`} />
         <script
           dangerouslySetInnerHTML={{

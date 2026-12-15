@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import Script from "next/script";
 import "./globals.css";
 import { ConsentBanner } from "@/components/ConsentBanner";
 
@@ -16,7 +15,7 @@ const manrope = localFont({
 });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://airdrone.com.br";
-const gtmId = process.env.NEXT_PUBLIC_GTM_ID ?? "GTM-K3J929V6";
+const gtmId = "GTM-WZBZP5MS";
 const openGraphTitle = "Reparo de drones e assistência técnica DJI | AirDrone";
 const openGraphDescription =
   "Orçamento 100% gratuito, frete de ida e volta incluso e equipe especializada para colocar seu drone de volta ao voo.";
@@ -54,13 +53,16 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-BR">
+      <head>
+        {/* Google Tag Manager: first in <head>. Consent defaults to denied (LGPD) before GTM runs; ConsentBanner updates it. */}
+        <script async src={`https://www.googletagmanager.com/gtm.js?id=${gtmId}`} />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{'analytics_storage':'denied','ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied'});gtag('js',new Date());`,
+          }}
+        />
+      </head>
       <body className={manrope.variable}>
-        <Script id="google-consent-default" strategy="beforeInteractive">
-          {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('consent','default',{'analytics_storage':'denied','ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied'});`}
-        </Script>
-        <Script id="google-tag-manager" strategy="afterInteractive">
-          {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${gtmId}');`}
-        </Script>
         <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>
         {children}
         <ConsentBanner />
